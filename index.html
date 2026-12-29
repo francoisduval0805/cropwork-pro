@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CropWork Pro : toute la ferme dans une appli</title>
+<meta name="claude:search" content="Site de présentation de CropWork Pro, une appli de gestion agricole. En faisant défiler la page, une caméra survole une ferme en 3D réaliste et s'arrête sur chaque fonction : carte et parcelles, interventions, équipe et notifications, élevage, bâtiments et passeports, matériel, puis l'appli dans un téléphone. Tarifs à venir et contact en bas de page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="#accueil"><img src="assets/logo.png" alt="" width="44" height="44">CropWork Pro</a>
+  <nav aria-label="Sections"><a href="#carte">Fonctionnalités</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a></nav>
+  <a class="bouton" href="https://francoisduval0805.github.io/andain/crop/">Ouvrir l’appli</a>
+</header>
+
+<main>
+<section id="vol" aria-label="Visite de la ferme en 3D">
+  <div class="scene">
+    <img class="affiche" src="assets/affiche.jpg" alt="Un tracteur déchaume une grande parcelle au milieu de champs vallonnés">
+    <canvas id="toile" aria-hidden="true"></canvas>
+    <div id="etiquettes" aria-hidden="true"></div>
+    <p class="attente" id="attente" role="status">Chargement de la ferme… <span id="pct">0</span> %</p>
+
+    <div class="vitrine" role="img" aria-label="L’appli CropWork Pro sur un téléphone : carte des parcelles, fiche d’une parcelle et planning"><div><img class="la" src="assets/ecran-carte.webp" alt=""><img src="assets/ecran-parcelle.webp" alt=""><img src="assets/ecran-planning.webp" alt=""></div></div>
+
+    <div class="coque" id="coque" aria-hidden="true">
+      <div class="ui-haut"><span>Commune, lieu-dit…</span><i></i></div>
+      <div class="ui-legende"><b>2026-27</b><span><i style="background:#D9A93F"></i>Blé tendre</span><span><i style="background:#E6CF7A"></i>Orge d’hiver</span><span><i style="background:#3FA04C"></i>Maïs</span></div>
+      <div class="ui-notif"><b>Mathis a terminé</b><span>Déchaumage · Les Tilleuls</span></div>
+      <div class="ui-bas"><b>Carte</b><span>Planning</span><span>Élevage</span><span>Matériel</span><span>Équipe</span></div>
+    </div>
+
+    <div class="textes">
+      <article class="accroche" data-arret="0"><h1>Toute votre plaine en un coup d’œil</h1><p>CropWork Pro, l’appli qui réunit parcelles, interventions, équipe, élevage et matériel. Pour les agriculteurs et les ETA.</p><a class="bouton clair" href="#carte">Survoler la ferme</a></article>
+      <article data-arret="1"><h2>Carte et parcelles</h2><p>Vue satellite et registre parcellaire réunis. Dessinez vos champs, l’appli garde la surface, la culture et l’historique de chaque campagne.</p><ul><li>Surface calculée au tracé</li><li>Assolement par campagne</li><li>Culture, variété, précédent</li></ul></article>
+      <article data-arret="2"><h2>Interventions</h2><p>Chaque passage est noté sur la parcelle : qui, quand, avec quel outil et à quelle dose. Une saisie peut couvrir plusieurs champs.</p><ul><li>Semis, sol, fertilisation, traitements</li><li>Unités N, P, K par hectare</li><li>Registre phyto en PDF</li></ul></article>
+      <article data-arret="3"><h2>Équipe et planning</h2><p>Vous saisissez la tâche, votre salarié la reçoit tout de suite. Il la valide au champ, et vous êtes prévenu dans la seconde.</p><ul><li>Tâches par jour et par salarié</li><li>Notifications des deux côtés</li><li>Accès patron, associé ou salarié</li></ul></article>
+      <article data-arret="4"><h2>Troupeau et soins</h2><p>Suivez vos lots au pâturage et saisissez chaque soin en quelques secondes. L’appli calcule ce que coûte la dose, par animal et pour le lot.</p><ul><li>Vaccins, déparasitage, traitements</li><li>Coût de la dose calculé tout seul</li><li>Délais d’attente et registre sanitaire</li></ul></article>
+      <article data-arret="5"><h2>Bâtiments et pesées</h2><p>Dessinez vos bâtiments et rentrez-y vos lots. Au parc de contention, chaque broutard passe en cage de pesée et son GMQ se calcule tout seul.</p><ul><li>Lots par bâtiment</li><li>Pesées et GMQ en g/j</li><li>Déplacements entre pré et bâtiment</li></ul></article>
+      <article data-arret="6"><h2>Scan des passeports</h2><p>Visez le passeport avec l’appareil photo du téléphone : la fiche de l’animal se remplit toute seule.</p><ul><li>Numéro de boucle, race, sexe</li><li>Date de naissance et mère</li><li>Ajout direct au troupeau</li></ul></article>
+      <article data-arret="7"><h2>Matériel</h2><p>Tout votre parc avec les heures, les entretiens à prévoir et ce qu’ils coûtent sur l’année.</p><ul><li>Heures et échéances</li><li>Carnet d’entretien par machine</li><li>Coût d’entretien annuel</li></ul></article>
+      <article data-arret="8"><h2>La ferme dans la poche</h2><p>Au bureau comme en cabine, chacun retrouve les mêmes parcelles et les mêmes tâches, à jour.</p><a class="bouton" href="https://francoisduval0805.github.io/andain/crop/">Ouvrir l’appli</a></article>
+    </div>
+
+    <nav class="etapes" aria-label="Fonctionnalités"><a href="#carte" data-va="1">Carte</a><a href="#interventions" data-va="2">Interventions</a><a href="#equipe" data-va="3">Équipe</a><a href="#elevage" data-va="4">Élevage</a><a href="#batiments" data-va="5">Bâtiments</a><a href="#passeport" data-va="6">Passeport</a><a href="#materiel" data-va="7">Matériel</a></nav>
+    <p class="mention">Ferme et données fictives</p>
+  </div>
+  <i id="accueil" style="--n:0"></i><i id="carte" style="--n:1"></i><i id="interventions" style="--n:2"></i><i id="equipe" style="--n:3"></i><i id="elevage" style="--n:4"></i><i id="batiments" style="--n:5"></i><i id="passeport" style="--n:6"></i><i id="materiel" style="--n:7"></i><i id="telephone" style="--n:8"></i>
+</section>
+
+<section class="tarifs" id="tarifs"><div>
+  <div><h2>Tarifs : bientôt en ligne</h2><p>Les prix pour les exploitations et les ETA arrivent. Laissez votre e-mail pour être prévenu à leur sortie.</p></div>
+  <form id="f-tarifs"><label for="mail-tarifs">Votre e-mail</label><div class="rang"><input id="mail-tarifs" type="email" required autocomplete="email"><button class="bouton clair">Me prévenir</button></div><p class="retour" role="status"></p></form>
+</div></section>
+
+<section class="contact" id="contact">
+  <div><h2>Une question ? Écrivez-nous</h2><p>Une démonstration, un besoin particulier, une idée pour l’appli : on vous répond directement.</p></div>
+  <form id="f-contact"><label for="c-nom">Nom</label><input id="c-nom" autocomplete="name" required><label for="c-mail">E-mail</label><input id="c-mail" type="email" autocomplete="email" required><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea><button class="bouton">Envoyer</button><p class="retour" role="status"></p></form>
+</section>
+</main>
+<footer><span>CropWork Pro</span><a href="#accueil">Revenir en haut</a></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
